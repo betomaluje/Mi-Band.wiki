@@ -1,7 +1,6 @@
 This page explains how to use the pre defined MiBandService that comes with the library and listen to changes in your custom activity/fragment/service
 
-# Usage
-
+#Usage
 1. Register a `BroadcastReceiver` to listen to Mi Band actions
 
         private BroadcastReceiver bluetoothStatusReceiver = new BroadcastReceiver() {
@@ -60,3 +59,38 @@ And to disconnect
         MiBand.disconnect();
 
 As simple as that! 
+
+##Actions
+Here are some of the action you can perform on the Mi Band. Every Action that expects a callback will perform a callback on your BroadcastReceiver defined above. **Don't forget to put the HashMap params with those keys!**
+
+1. Custom vibration
+
+        HashMap<String, Integer> params = new HashMap<String, Integer>();
+        params.put(NotificationConstants.KEY_TIMES, 3);
+        params.put(NotificationConstants.KEY_ON_TIME, 250);
+        params.put(NotificationConstants.KEY_PAUSE_TIME, 250);
+
+        MiBand.sendAction(MiBandWrapper.ACTION_VIBRATE_CUSTOM, params);
+
+2. Battery Info (Callback on the BroadcastReceiver)
+
+        MiBand.sendAction(MiBandWrapper.ACTION_BATTERY);
+
+3. LED lights
+
+        HashMap<String, Integer> params = new HashMap<String, Integer>();
+        //here rgb is an int value from ColorPickerDialog
+        params.put(NotificationConstants.KEY_COLOR, rgb);
+        MiBand.sendAction(MiBandWrapper.ACTION_LIGHTS, params);
+
+4. Notify (LED & Vibration)
+
+        HashMap<String, Integer> params = new HashMap<String, Integer>();
+        //here rgb is an int value from ColorPickerDialog
+        params.put(NotificationConstants.KEY_COLOR, rgb);
+        params.put(NotificationConstants.KEY_PAUSE_TIME, 500);
+        MiBand.sendAction(MiBandWrapper.ACTION_NOTIFY, params);
+
+5. Start Syncing
+
+        MiBand.sendAction(MiBandWrapper.ACTION_START_SYNC);
