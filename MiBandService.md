@@ -1,4 +1,6 @@
-This page explains how to use the pre defined MiBandService that comes with the library and listen to changes in your custom activity/fragment/service
+This page explains how to use the pre defined MiBandService that comes with the library and listen to changes in your custom activity/fragment/service.
+
+As an alternative you can check the [source](https://github.com/betomaluje/Mi-Band/blob/master/MiBand/app/src/main/java/com/betomaluje/miband/MiBandService.java) to see how to create one of your own.
 
 #Usage
 1. Register a `BroadcastReceiver` to listen to Mi Band actions
@@ -61,7 +63,9 @@ And to disconnect
 As simple as that! 
 
 ##Actions
-Here are some of the action you can perform on the Mi Band. Every Action that expects a callback will perform a callback on your BroadcastReceiver defined above. **Don't forget to put the HashMap params with those keys!**
+Here are some of the action you can perform on the Mi Band. Every Action that expects a callback will perform a callback on your BroadcastReceiver defined above. Please use the wrapper class `MiBandWrapper` to send local broadcasts between `MiBandService` and your Activity.
+
+**Don't forget to put the HashMap params with those keys!**
 
 1. Custom vibration
 
